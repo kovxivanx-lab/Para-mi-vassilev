@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Ti ❤️</title>
+  <link rel="stylesheet" href="styles.css">
+/* Botón modo noche */
+.night-btn {
+  position: fixed;
+  top: 60px;
+  right: 10px;
+  font-size: 20px;
+  border-radius: 50%;
+  background: #8b1e3f;
+}
+
+/* Transiciones suaves */
+body, .card, button {
+  transition: all 0.4s ease;
+}
+
+/* 🌙 MODO NOCHE */
+body.noche {
+  background: radial-gradient(circle, #0a0a0a, #000);
+}
+
+body.noche h1,
+body.noche h2 {
+  text-shadow: 0 0 8px #8b1e3f;
+}
+
+body.noche .card {
+  box-shadow: 0 0 15px rgba(139, 30, 63, 0.5);
+}
+
+body.noche button {
+  box-shadow: 0 0 10px rgba(31, 61, 43, 0.6);
+}
+
+
+</head>
+<body>
+
+<audio id="musica" src="musica.mp3" loop></audio>
+<button class="music-btn" onclick="toggleMusica()">🎵</button>
+<button class="night-btn" onclick="toggleNoche()">🌙</button>
+
+<div class="container">
+
+  <h1>Para el amor de mi vida ❤️</h1>
+
+  <!-- Mensajes -->
+  <div class="card">
+    <p id="mensaje">Toca aquí 💌</p>
+    <button onclick="cambiarMensaje()">Nuevo mensaje</button>
+  </div>
+
+  <!-- Galería -->
+  <h2>Nuestros recuerdos 📸</h2>
+  <div class="galeria">
+    <img src="img/foto1.jpg">
+    <img src="img/foto2.jpg">
+    <img src="img/foto3.jpg">
+  </div>
+
+  <!-- Juego Quiz -->
+  <h2>¿Cuánto me conoces? 🎯</h2>
+  <div class="card">
+    <p>¿Qué es lo que más me enamora de ti?</p>
+    <button onclick="quiz(true)">Tu forma de ser 💚</button>
+    <button onclick="quiz(false)">La comida 🍕</button>
+    <p id="quizResultado"></p>
+  </div>
+
+  <!-- Juego Secreto -->
+  <h2>Mensaje secreto 🔐</h2>
+  <div class="card">
+    <p>Escribe la palabra <b>nosotros</b></p>
+    <input type="text" id="secreto">
+    <button onclick="verificar()">Ver mensaje</button>
+    <p id="secretoResultado"></p>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+// 🌙 Modo noche
+function toggleNoche() {
+  document.body.classList.toggle("noche");
+}
